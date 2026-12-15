@@ -1,0 +1,283 @@
+/* ==========================================================
+   Careers page - self-contained (does not need Pages.css)
+   ========================================================== */
+
+/* ---------- Page shell ---------- */
+.inner-page {
+  --t-ink: #0f172a;
+  --t-soft: #475569;
+  --t-line: #e2e8f0;
+  --t-alt: #f4f7fb;
+  --t-brand: #1a6bb0;
+  --t-brand-dark: #14558c;
+  --t-radius: 14px;
+
+  width: min(1120px, 100% - 3rem);
+  margin-inline: auto;
+  padding: clamp(5rem, 8vw, 7rem) 0 clamp(3.5rem, 6vw, 5rem);
+  color: var(--t-ink);
+  text-align: left;
+}
+
+.inner-page .page-hero {
+  display: grid;
+  justify-items: start;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.inner-page .section-label {
+  display: block;
+  margin-bottom: .8rem;
+  color: var(--t-brand);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+
+.inner-page .page-hero h1 {
+  margin: 0 0 1.25rem -.04em;
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  line-height: 1.05;
+  letter-spacing: -.03em;
+  font-weight: 800;
+}
+
+.inner-page .page-hero h1 span { color: var(--t-brand); }
+
+.inner-page .page-hero > p {
+  max-width: 58ch;
+  margin: 0;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  line-height: 1.65;
+  color: var(--t-soft);
+}
+
+/* ---------- Buttons and links ---------- */
+.inner-page .primary-button {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .9rem 1.5rem;
+  border: 0;
+  border-radius: 10px;
+  background: var(--t-brand);
+  color: #fff;
+  font-size: .92rem;
+  font-weight: 700;
+  line-height: 1;
+  transition: background .2s, transform .2s, box-shadow .2s;
+}
+
+.inner-page .primary-button:hover {
+  background: var(--t-brand-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(26, 107, 176, .3);
+}
+
+.inner-page .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  color: var(--t-brand);
+  font-weight: 700;
+  transition: gap .2s;
+}
+.inner-page .text-link:hover { gap: .7rem; }
+
+/* ---------- Job card (two columns) ---------- */
+.inner-page .job-card {
+  display: grid;
+  grid-template-columns: 1.25fr .75fr;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--t-line);
+  border-radius: var(--t-radius);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 8px 24px rgba(15, 23, 42, .06);
+}
+
+.inner-page .job-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.inner-page .job-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.inner-page .job-heading h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+
+.inner-page .job-status {
+  flex-shrink: 0;
+  padding: .35rem .95rem;
+  border-radius: 999px;
+  background: #e8f2fb;
+  color: var(--t-brand);
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.inner-page .job-text {
+  margin: 0;
+  max-width: 52ch;
+  color: var(--t-soft);
+  line-height: 1.65;
+}
+
+.inner-page .job-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+
+.inner-page .job-details span {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .4rem .85rem;
+  border: 1px solid var(--t-line);
+  border-radius: 999px;
+  background: var(--t-alt);
+  color: var(--t-soft);
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+.inner-page .job-details svg { color: var(--t-brand); }
+
+.inner-page .job-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 1.75rem;
+  margin-top: .5rem;
+}
+
+/* ---------- "What you get" panel ---------- */
+.inner-page .job-highlights {
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background: var(--t-alt);
+  border-left: 1px solid var(--t-line);
+}
+
+.inner-page .job-highlights h3 {
+  margin: 0 0 1.25rem;
+  font-size: 1.1rem;
+}
+
+.inner-page .job-highlights ul {
+  display: grid;
+  gap: 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inner-page .job-highlights li {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: .9rem;
+  align-items: start;
+}
+
+.inner-page .highlight-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--t-brand);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .1);
+}
+
+.inner-page .job-highlights h4 {
+  margin: 0 0 .15rem;
+  font-size: .95rem;
+  line-height: 1.3;
+}
+
+.inner-page .job-highlights p {
+  margin: 0;
+  font-size: .87rem;
+  line-height: 1.5;
+  color: var(--t-soft);
+}
+
+/* ---------- Bottom banner ---------- */
+.inner-page .career-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  border-radius: var(--t-radius);
+  background: linear-gradient(135deg, #0f2742, var(--t-brand-dark));
+}
+
+.inner-page .career-bottom h2 {
+  margin: 0 0 .35rem;
+  color: #fff;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  letter-spacing: -.02em;
+}
+
+.inner-page .career-bottom p {
+  margin: 0;
+  color: #cfe3f5;
+}
+
+.inner-page .career-apply {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .9rem 1.5rem;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--t-brand-dark);
+  font-size: .92rem;
+  font-weight: 700;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.inner-page .career-apply:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .25);
+}
+
+/* ---------- Focus and motion ---------- */
+.inner-page a:focus-visible {
+  outline: 3px solid #5eb2f5;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inner-page * { transition: none !important; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .inner-page .job-card { grid-template-columns: 1fr; }
+  .inner-page .job-highlights {
+    border-left: 0;
+    border-top: 1px solid var(--t-line);
+  }
+}
+
+@media (max-width: 560px) {
+  .inner-page { width: calc(100% - 2rem); }
+  .inner-page .job-heading { flex-direction: column; }
+  .inner-page .job-actions { flex-direction: column; align-items: flex-start; }
+  .inner-page .career-bottom { flex-direction: column; align-items: flex-start; }
+}

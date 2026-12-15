@@ -1,0 +1,280 @@
+/* ==========================================================
+   Training page – styles for the React component
+   Class names: inner-page, page-hero, section-label,
+   primary-button, training-phases, phase-card,
+   training-note, text-link
+   Import it in Training.jsx:  import "./Training.css";
+   ========================================================== */
+
+.inner-page {
+  --t-ink: #0f172a;
+  --t-soft: #475569;
+  --t-line: #e2e8f0;
+  --t-alt: #f4f7fb;
+  --t-brand: #1a6bb0;
+  --t-brand-dark: #14558c;
+  --t-free: #0f7b4f;
+  --t-free-bg: #e3f6ec;
+  --t-radius: 14px;
+
+  width: min(1120px, 100% - 3rem);
+  margin-inline: auto;
+  padding: clamp(6rem, 9vw, 8rem) 0 clamp(3.5rem, 6vw, 5rem); /* clears the fixed header */
+  color: var(--t-ink);
+  text-align: left;
+}
+
+/* ---------- Hero ---------- */
+.inner-page .page-hero {
+  display: grid;
+  justify-items: start;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.inner-page .section-label {
+  margin-bottom: 1rem;
+  color: var(--t-brand);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+
+.inner-page .page-hero h1 {
+  margin: 0 0 1.25rem -.04em;
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  line-height: 1.05;
+  letter-spacing: -.03em;
+  font-weight: 800;
+}
+
+.inner-page .page-hero h1 span { color: var(--t-brand); }
+
+.inner-page .page-hero > p {
+  max-width: 58ch;
+  margin: 0 0 2rem;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  line-height: 1.65;
+  color: var(--t-soft);
+}
+
+/* ---------- Primary button ---------- */
+.inner-page .primary-button {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .9rem 1.5rem;
+  border-radius: 10px;
+  background: var(--t-brand);
+  color: #fff;
+  font-size: .92rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  transition: background .2s, transform .2s, box-shadow .2s;
+}
+
+.inner-page .primary-button:hover {
+  background: var(--t-brand-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(26, 107, 176, .3);
+}
+
+.inner-page .primary-button svg { transition: transform .2s; }
+.inner-page .primary-button:hover svg { transform: translateX(4px); }
+
+/* ---------- Phase cards ---------- */
+.inner-page .training-phases {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.inner-page .phase-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  padding: 1.75rem;
+  background: #fff;
+  border: 1px solid var(--t-line);
+  border-radius: var(--t-radius);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 8px 24px rgba(15, 23, 42, .06);
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+
+.inner-page .phase-card:hover {
+  transform: translateY(-4px);
+  border-color: #b9d6ee;
+  box-shadow: 0 2px 4px rgba(15, 23, 42, .06), 0 16px 36px rgba(26, 107, 176, .14);
+}
+
+/* Lucide icon -> rounded tile */
+.inner-page .phase-card > svg {
+  box-sizing: content-box;
+  width: 35px;
+  height: 35px;
+  padding: .7rem;
+  border-radius: 12px;
+  background: #e8f2fb;
+  color: var(--t-brand);
+}
+
+.inner-page .phase-card:nth-child(2) > svg { background: #eaf0ff; color: #3b5bdb; }
+.inner-page .phase-card:nth-child(3) > svg { background: #fff3e6; color: #d9730d; }
+
+/* small label (PHASE 01 / 3 MONTHS) */
+.inner-page .phase-card > span {
+  margin-top: .4rem;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  color: var(--t-soft);
+}
+
+.inner-page .phase-card h2 {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+}
+
+/* price / status badge */
+.inner-page .phase-card h3 {
+  align-self: flex-start;
+  justify-self: start;
+  margin: 0;
+  padding: .3rem .8rem;
+  border-radius: 999px;
+  background: var(--t-alt);
+  font-size: .85rem;
+  font-weight: 800;
+  letter-spacing: .03em;
+}
+
+.inner-page .phase-card:first-child h3 {
+  background: var(--t-free-bg);
+  color: var(--t-free);
+}
+
+.inner-page .phase-card p {
+  margin: .25rem 0 0;
+  font-size: .95rem;
+  line-height: 1.65;
+  color: var(--t-soft);
+}
+
+/* connector line between cards (desktop) */
+.inner-page .phase-card:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(1.75rem + 35px / 2 + .7rem);
+  right: -1.5rem;
+  width: 1.5rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--t-line), var(--t-brand));
+}
+
+/* Rows line up across all three cards (icon, label, title, badge, text) */
+@supports (grid-template-rows: subgrid) {
+  .inner-page .phase-card {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    row-gap: .6rem;
+    align-content: start;
+  }
+  .inner-page .phase-card > svg { align-self: start; justify-self: start; }
+}
+
+/* ---------- Important information ---------- */
+.inner-page .training-note {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) 2fr;
+  column-gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: start;
+  margin-top: 3rem;
+  padding: 1.75rem 2rem;
+  background: var(--t-alt);
+  border-left: 4px solid var(--t-brand);
+  border-radius: var(--t-radius);
+}
+
+.inner-page .training-note h3 {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+
+.inner-page .training-note ul {
+  grid-column: 2;
+  display: grid;
+  gap: .6rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+  font-size: .95rem;
+  color: var(--t-soft);
+}
+
+.inner-page .training-note li {
+  position: relative;
+  padding-left: 1.6rem;
+}
+
+.inner-page .training-note li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .5em;
+  width: .55rem;
+  height: .55rem;
+  border-radius: 50%;
+  background: var(--t-brand);
+}
+
+.inner-page .text-link {
+  grid-column: 2;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  color: var(--t-brand);
+  font-weight: 700;
+  text-decoration: none;
+  transition: gap .2s;
+}
+
+.inner-page .text-link:hover { gap: .7rem; }
+
+/* ---------- Focus & motion ---------- */
+.inner-page a:focus-visible {
+  outline: 3px solid #5eb2f5;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inner-page * { transition: none !important; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .inner-page .training-phases { grid-template-columns: 1fr; }
+  .inner-page .phase-card { display: flex; grid-row: auto; }
+  .inner-page .phase-card:not(:last-child)::after { display: none; }
+
+  .inner-page .training-note { grid-template-columns: 1fr; }
+  .inner-page .training-note h3,
+  .inner-page .training-note ul,
+  .inner-page .text-link { grid-column: 1; grid-row: auto; }
+  .inner-page .training-note h3 { margin-bottom: 1rem; }
+}
+
+@media (max-width: 560px) {
+  .inner-page { width: calc(100% - 2rem); }
+  .inner-page .phase-card { padding: 1.4rem; }
+  .inner-page .training-note { padding: 1.4rem 1.25rem; }
+}
